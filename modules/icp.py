@@ -382,7 +382,7 @@ def solve_plicp(p, q1s, normals, loss_type="huber", loss_param=0.1):
             B[1, 1],
             B[0, 1],
             B[1, 1],
-            D[0, 0],
+            D[1, 1],
         ],
         dtype=np.float32,
     )
@@ -522,7 +522,7 @@ def fast_solve_plicp(p, q1s, normals, loss_type="huber", loss_param=0.1):
             B[1, 1],
             B[0, 1],
             B[1, 1],
-            D[0, 0],
+            D[1, 1],
         ],
         dtype=np.float32,
     )

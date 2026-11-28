@@ -69,7 +69,7 @@ class SE2ScanMatcher:
 
         if voxel_map_radius > 0:
             # --- NEW: get local map instead of previous scan ---
-            target = self.global_map.get_local_map(self.pose, voxel_map_radius)
+            target = self.global_map.get_local_map(self.pose.t, voxel_map_radius)
 
             if len(target) < 100:
                 target = self.prev_scan

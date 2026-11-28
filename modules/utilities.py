@@ -1,5 +1,6 @@
 import numpy as np
 from serial.tools.list_ports import comports
+from dataclasses import dataclass
 
 class VoxelMap:
     """Simple voxel grid for downsampling and deduplication."""
@@ -149,3 +150,19 @@ def inverse_se2(tf: np.ndarray) -> np.ndarray:
     c, s = np.cos(-th), np.sin(-th)
     inv_t = np.array([c * (-x) - s * (-y), s * (-x) + c * (-y)])
     return np.array([inv_t[0], inv_t[1], -th], dtype=float)
+
+
+@dataclass
+class CarParams:
+    """Metric F1Tenth kinematic / dynamic limits."""
+    v_max: float = 7.0          # m/s
+    a_lat: float = 6.5          # m/s²
+    a_lon: float = 4.5          # m/s²
+    a_brk: float = 7.0          # m/s²
+    max_steer_rate: float = 3.0  # rad/s
+    wheelbase: float = 0.33     # m
+    k_understeer: float = 0.0
+    width: float = 0.28         # m
+    height: float = 0.14        # m
+    max_steer: float = 0.42     # rad (~24 deg)
+    mass: float = 3.5           # kg

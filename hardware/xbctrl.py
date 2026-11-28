@@ -63,10 +63,10 @@ class XboxController(object):
         self.connect()
         self.deadzone = deadzone
 
-        # Initialize all attributes to 0
-        all_attrs = list(self.MAP["default"].values())
+        all_attrs = list(self.MAP["default"].values()) + ["UD", "DD", "LD", "RD"]
         for attr in all_attrs:
-            setattr(self, attr, 0)
+            if attr not in ("DX", "DY"):
+                setattr(self, attr, 0)
 
         self._monitor_thread = Thread(target=self._monitor_controller, daemon=True)
         self._monitor_thread.start()

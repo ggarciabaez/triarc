@@ -34,10 +34,10 @@ class VESCInterface:
         self.latest_values = None
         print(f"VESCInterface opened on {port} @ {baudrate} baud")
         self.servo_pos = 0
-        self.set_servo(self.servo_pos+steer_bias)
+        self.sb = steer_bias
+        self.set_servo(self.servo_pos)
         self.prev_measure_time = time.perf_counter()
         self.heartbeat = heartbeat
-        self.sb = steer_bias
 
     # --- Control methods ---
     def set_duty_cycle(self, duty: float):
